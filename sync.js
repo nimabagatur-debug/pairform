@@ -52,8 +52,30 @@ async function loadCloud(draw){
  if(!restore)keep(key+'-unsent','')
  report('Cloud connected · v'+version)
  draw();ready=true
- if((!version&&local)||restore)queueSync(arenaMode?db:data)
+ if((!version&&local)||restore)queueSync(arenaMode?db:data);else offerImport()
  }catch{report('Cloud unavailable · local view only. Reload to reconnect.');draw();document.getElementById('offline').hidden=false;return}
  finally{document.querySelector('main').inert=false}
 }
 function conflictCopy(){let orig=pending;pending=readLocal(key+'-conflict');backup();pending=orig}
+
+function offerImport(){
+ if(!ready||version||dirty||writing)return
+ const button=document.createElement('button')
+ button.textContent='Import backup'
+ indicator.after(button)
+ const input=document.createElement('input')
+ input.type='file';input.accept='.json'
+ button.onclick=()=>input.click()
+ input.onchange=async()=>{
+ try{
+ if(!input.files[0])return
+ const obj=JSON.parse(await input.files[0].text()),days=arenaMode?obj.days:obj
+ if(!days||typeof days!=='object'||Array.isArray(days)||Object.keys(days).some(k=>!/^([0-9]|[12][0-9])$/.test(k))|| (arenaMode?(!Number.isFinite(Date.parse(obj.start))||Object.values(days).some(x=>!Array.isArray(x.board))):Object.values(days).some(x=>!Array.isArray(x))))throw Error()
+ if(version||dirty||writing)return report('Tracker already in use. Reload to check cloud records.')
+ if(!confirm('Import this trusted backup into the empty tracker?'))return
+ const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rev:0,payload:JSON.stringify(obj)})})
+ if(!r.ok)return report('Import refused. Check cloud records and file size.')
+ location.reload()
+ }catch{report('Check the file and tracker type. Import requires a Pairform JSON backup.')}
+ }
+}

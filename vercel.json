@@ -1,0 +1,31 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "buildCommand": "npm run build",
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/api/home"
+    },
+    {
+      "source": "/classic",
+      "destination": "/api/classic"
+    },
+    {
+      "source": "/status",
+      "destination": "/api/status"
+    },
+    {
+      "source": "/forecast",
+      "destination": "/api/forecast"
+    },
+    {
+      "source": "/records/challenge",
+      "destination": "/api/challenge"
+    },
+    {
+      "source": "/records/classic",
+      "destination": "/api/comparison"
+    }
+  ]
+}

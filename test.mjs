@@ -49,7 +49,7 @@ console.log('Price corrections verified')
 import {DatabaseSync} from 'node:sqlite'
 import fs from 'node:fs'
 let sql=new DatabaseSync(':memory:')
-sql.exec(fs.readFileSync('drizzle/'+fs.readdirSync('drizzle').find(s=>s.endsWith('.sql')),'utf8'))
+sql.exec(fs.readFileSync('schema.sql','utf8'))
 const env={DB:{prepare(q){return {bind(...a){let st=sql.prepare(q);return {first:()=>st.get(...a),run:()=>({meta:st.run(...a)})}}}}}}
 const call=(scope,x)=>w.fetch(new Request('https://test/records/'+scope,x?{method:'POST',headers:{origin:'https://test','content-type':'application/json'},body:JSON.stringify(x)}:{}),env)
 let payload=JSON.stringify({start:'2026-12-24',days:{0:rnd}})
