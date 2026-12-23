@@ -1,0 +1,1 @@
+{"name":"pairform-private","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node build.mjs && node test.mjs","deploy":"npm test && wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
