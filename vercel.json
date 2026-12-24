@@ -27,5 +27,10 @@
       "source": "/records/classic",
       "destination": "/api/comparison"
     }
-  ]
+  ],
+  "functions": {
+    "api/forecast.js": {
+      "maxDuration": 120
+    }
+  }
 }

@@ -18,3 +18,9 @@ global.fetch=async(url,o)=>{assert.ok(url.endsWith('/query'));return Response.js
 assert.equal((await (await call('/records/challenge')).json()).payload,payload)
 assert.equal((await call('/records/challenge',{rev:1,payload})).status,200)
 console.log('Vercel route tests and simulated Supabase and D1 requests passed')
+delete e.CF_D1_TOKEN
+for(const [url,key,code] of [['','','MISSING_SUPABASE_URL_OR_D1_CONFIG'],['https://test.supabase.co','','MISSING_SUPABASE_SECRET_KEY'],['bad','dummy','INVALID_SUPABASE_URL'],['https://test.supabase.co','dummy','SUPABASE_HTTP_404_PGRST205']]){
+e.SUPABASE_URL=url;e.SUPABASE_SECRET_KEY=key
+global.fetch=async()=>Response.json({code:'PGRST205',message:'sensitive'},{status:404})
+assert.deepEqual(await(await call('/records/challenge')).json(),{error:'Storage unavailable',code})
+}

@@ -1,4 +1,34 @@
-# Pairform 5.1 for Vercel
+# Version 8 · Dashboard and AI costs
+
+For the existing Vercel project, upload the entire extracted contents to your existing repository root, including dashboard.js and build.mjs. Keep Production variables and the existing Supabase table. No reset, provider admin keys or SQL changes are needed. Verify the four tabs after deployment.
+
+Trend shows settled snapshots and the selected day's rank changes. Tap a calendar day to open a round. Awards are provisional until the last day is settled. Secondary awards require 1 graded selection in practice and 10 in official play. Best Analyst requires a valid 0–100 probability on every graded pick. Missing historical confidence is never guessed. Voids and passes do not count. Markets filters broad categories and individual lines. Use the final report print button after all rounds settle.
+
+Costs logs token and search counts reported to the browser for independent searches starting in V8. The estimate uses reference USD rates per million tokens (GPT-5 mini 0.25 input, 0.025 cached, 2 output; Claude Sonnet 4.6 3 input, 0.30 cache read, 3.75 cache write, 15 output), plus 0.01 per recorded search. Actual charges must be entered manually from the two providers' usage reports. Use daily project-specific costs, including retries, rather than total prepaid deposits. Blank means unknown. Estimates and confirmed expenses are separate. Download the expense CSV before resetting practice. API fees are real and do not affect the virtual standings.
+
+Daily schedule, Asia/Ulaanbaatar. 09:00 review finished results. 10:00 research fixtures. 20:00 lock picks and run both searches. 20:15 reveal. 20:15 to 20:59 verify prices. Eligible kickoffs from 21:00 to 20:59 the following day. Timer is advisory. A reminder does not run searches or place bets.
+
+# Pairform 8.0 for Vercel
+
+The three-player test and official competition now start at $60 per participant. Existing net results are retained and balances recalculate on the new basis. Classic remains separate at $300 per strategy.
+## Test period and official reset
+
+New and short existing challenges open in 5-day test mode. Pick 3 days instead in Competition setup if you prefer. Existing challenges with records beyond Day 5 remain 30-day challenges. Saved test results stay visible until you choose to start the official competition. Nothing resets on a timer.
+
+After practice, wait for Cloud saved and optionally export your test results. Choose Reset & start 30-day competition and confirm. This creates a new empty cloud revision, even if you have locked picks. Previous database revisions remain stored. The button affects the three-player challenge only. Balances, scores and all statistics start fresh. Day 1 defaults to today's Ulaanbaatar date. Adjust the date before locking your first pick if needed. Refresh any other open devices after resetting. The same button can restart an official competition with confirmation. API charges are unaffected by a reset.
+
+
+## Upgrade the existing Vercel project
+
+Extract and upload the ZIP contents to the existing repository root, preserving folders. Commit to the production branch. Keep the existing Supabase schema, environment variables and build settings. No new SQL or football API key is required. Wait for Ready and refresh the page.
+
+Choose the correct start date before locking. The day runs from 21:00 Ulaanbaatar through 20:59 the next day. Search is available for a round starting within 24 hours or already in progress. It excludes kickoff times that have passed. Lock your picks and launch both searches at 20:00. New rounds reveal automatically in the open app at 20:15 Ulaanbaatar once all three have submitted. If a response is missing, wait, retry or mark it missed. This is a UI timer using device time, not server-enforced secrecy. Earlier locked rounds keep the original behavior. Refresh to load changes from another device.
+
+Enter only your own markets, choose them and lock, or use Pass for me. Click Search with remaining AIs for both configured models. You can also run one at a time. Confirm paid usage and keep the page open. Calls are sequential and button-triggered. A model can pass. If a request fails the entry stays open. Retry only the missing entry. Repeated requests can cost money. Ensure Claude web search is enabled for your organization.
+
+When revealed, check each source against the actual fixture, kickoff and odds. A matching search URL does not prove the quoted facts. The same match written differently may need separate score entries. Correct 1xBet odds as needed and enter final scores manually. Confirm Cloud saved before leaving. No live money or automated wagering is supported.
+
+## Fresh installation
 
 This is a separate deployment. Your original private site and database remain unchanged. No credentials or user records are in this ZIP. For an existing game, see Transfer below before entering data.
 
@@ -21,7 +51,7 @@ If you already have your own Pairform D1 database, you can keep its data. If cre
 From the original app save a JSON backup of each tracker separately after all blind selections have been revealed. Use a fresh browser profile on the new domain. For the three-player tracker open the new site, log in and before entering any data, use the Import backup button. Choose the matching trusted JSON file. Repeat for /classic. Import is limited to empty trackers. Verify the results after refresh. Older revisions are not transferred. CSV is for reporting only.
 
 ## Optional AI
-For paid requests set OPENAI_API_KEY and/or ANTHROPIC_API_KEY as server secrets. Redeploy after changing variables. Manual entry works without these keys. The app does not fetch live fixtures or scores. The interface conceals picks until all submit. A person with the login can see stored records.
+For paid requests set OPENAI_API_KEY and/or ANTHROPIC_API_KEY as server secrets. Redeploy after changing variables. Manual entry works without these keys. Each model can search for fixtures and odds. Scores remain manual. The interface conceals picks until all submit. A person with the login can see stored records.
 
 ## Local checks
 With Node 24 run npm test. Tests use temporary SQLite and simulated external API calls. npm run build regenerates worker/index.js and public/build.txt. Database credentials are read only at runtime.

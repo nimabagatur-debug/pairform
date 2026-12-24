@@ -1,14 +1,17 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Pairform • Three-way challenge</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f5f1;color:#17372f;font:15px/1.5 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:20px 15px 50px}header,nav,.row{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}header{padding:0 0 18px}strong{font-size:23px;letter-spacing:-1px}i{display:inline-block;width:24px;height:24px;background:repeating-linear-gradient(115deg,#146751 0 6px,transparent 6px 9px);border-radius:50%;margin-right:8px;vertical-align:middle}a{color:#326454}button,input,select,textarea{font:inherit;font-size:16px;min-width:0;padding:10px;border-radius:10px;border:1px solid #cfdbd5;background:white;color:inherit}input,textarea{width:100%}button,summary{cursor:pointer;font-weight:600}button:hover{border-color:#15815c}button:disabled{opacity:.55;cursor:default}button{font-size:14px}.go{background:#135840;color:white}small,footer,label{color:#577168;font-size:13px}h1,h2,p{margin:4px 0 10px}h1{letter-spacing:-1.3px;font-size:clamp(26px,5vw,40px)}h2{font-size:19px;letter-spacing:-.5px}section,article{background:white;border-radius:19px;padding:21px;margin:14px 0;border:1px solid #dce6df}section{background:#103f35;color:white;position:relative;overflow:hidden;border:0;padding:25px}section svg{position:absolute;right:-40px;top:-55px;transform:rotate(-18deg);opacity:.18}section small{color:#caff92;font-weight:bold;letter-spacing:2px}#standings{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}#standings article{margin:0;border-top:4px solid var(--ink)}b{display:block;font-size:clamp(21px,4vw,32px);letter-spacing:-1px}nav{margin:22px 0 8px}.box{border-top:1px solid #dfe8e2;padding:13px 0}.entry{display:grid;grid-template-columns:2fr 1.4fr 90px 40px;gap:6px;margin:8px 0}.pick{display:block;padding:10px 0;font-size:15px;color:inherit;border-bottom:1px solid #e3eee8}input[type=checkbox]{width:auto;accent-color:green;margin-right:12px}details{margin:13px 0}textarea{min-height:80px}#notice{background:#fff0c6;position:sticky;bottom:8px;border-radius:10px}#notice:not(:empty){padding:12px}footer{text-align:center}.num{width:65px}#status{font-size:13px}progress{accent-color:#caff92;width:50%;height:7px;display:block;margin-top:14px}table{width:100%;font-size:14px;text-align:right}td:first-child,th:first-child{text-align:left}td{padding:7px 0} @media(max-width:650px){.entry{grid-template-columns:1fr 80px 36px}.entry input:first-child{grid-column:1/-1}article,section{padding:14px}#standings{gap:5px}#standings article{padding:10px 6px;font-size:13px}#standings small{display:block;font-size:11px}section svg{right:-165px}b{font-size:clamp(16px,5vw,23px)}}
-.metrics{background:white;padding:15px;border:1px solid #dae4de;border-radius:16px}.metrics td,.metrics th{padding:10px 2px;border-bottom:1px solid #e8eee8}.blind{background:#e5f4eb;border-radius:13px;padding:15px;margin:14px 0}.blind progress{width:100%;accent-color:#116e53}.sealed{color:#17634c;background:#ebf6ea;padding:6px 12px;border-radius:25px;font-size:13px;font-weight:600}.choice{background:#f1f5f2;padding:9px;border-radius:8px;margin:5px 0}.box h2{margin:0}.metrics table{font-size:clamp(11px,3.1vw,15px)}</style>
+.metrics{background:white;padding:15px;border:1px solid #dae4de;border-radius:16px}.metrics td,.metrics th{padding:10px 2px;border-bottom:1px solid #e8eee8}.blind{background:#e5f4eb;border-radius:13px;padding:15px;margin:14px 0}.blind progress{width:100%;accent-color:#116e53}.sealed{color:#17634c;background:#ebf6ea;padding:6px 12px;border-radius:25px;font-size:13px;font-weight:600}.choice{background:#f1f5f2;padding:9px;border-radius:8px;margin:5px 0}.box h2{margin:0}.metrics table{font-size:clamp(11px,3.1vw,15px)}.tabs,.track,.trophies,.calendar{display:grid;gap:7px;margin:12px 0}.tabs{grid-template-columns:repeat(4,1fr);margin-top:0}.tabs button{padding:9px 0}.track,.trophies{grid-template-columns:repeat(3,1fr)}.track div{border-top:3px solid;padding:8px 0;font-size:13px}.track strong{font-size:18px}.trophies div{padding:13px;background:#f1f6f0;border-radius:13px;font-size:13px}.trophies h3{color:#135840;margin:6px 0}.calendar{grid-template-columns:repeat(10,1fr)}.calendar button{padding:6px 0;font-size:12px}.calendar span{display:inline-block;width:30%;border-radius:3px}#timer{font-weight:650}#dash{overflow-wrap:anywhere}#dash td,#dash th{padding:9px 2px;border-bottom:1px solid #e9efeb}#dash input[type=range]{padding:0;accent-color:#135840}#dash svg{display:block}#dash select{max-width:100%}@media(max-width:640px){.calendar{grid-template-columns:repeat(5,1fr)}.trophies{grid-template-columns:1fr 1fr}#dash table{font-size:12px}.tabs button{font-size:12px}}@media print{header,nav,button,#round,#notice,.tabs{display:none}article{break-inside:avoid}}</style>
 <main><header><strong><i></i>Pairform</strong><a href="/classic">Singles vs combined ↗</a></header><div style="background:white;padding:10px 14px;border-radius:12px;margin-bottom:10px" class="row"><small id="sync" role="status">Connecting to cloud…</small><button onclick="backup()">JSON backup</button><button id="conflict" hidden onclick="conflictCopy()">Download separate local copy</button><span id="offline" hidden>Changes remain on this device until you reconnect.</span></div>
-<section><svg width="320" height="235" fill="none" stroke="#caff92" stroke-width="2"><path d="M10 10H310V225H10Z M160 10V225 M10 50H67V185H10 M310 50H253V185H310 M10 85H33V150H10 M310 85H287V150H310"/><circle cx="160" cy="117" r="36"/></svg><small>BLIND PICKS · 30 DAYS</small><h1>You vs ChatGPT vs Claude</h1><div id="headline"></div><progress id="bar" max=30></progress></section>
+<section><svg width="320" height="235" fill="none" stroke="#caff92" stroke-width="2"><path d="M10 10H310V225H10Z M160 10V225 M10 50H67V185H10 M310 50H253V185H310 M10 85H33V150H10 M310 85H287V150H310"/><circle cx="160" cy="117" r="36"/></svg><small id="phase">TEST MODE</small><h1>You vs ChatGPT vs Claude</h1><div id="headline"></div><progress id="bar" max=30></progress></section>
 <div id="standings"></div>
+<details class="metrics"><summary id="timer"></summary><p>Ulaanbaatar · UTC+8 · Advisory schedule</p>09:00 Review finished matches<br>10:00 Research upcoming fixtures<br>20:00 Lock your picks and run both searches<br>20:15 Reveal locked entries<br>20:15–20:59 Check 1xBet prices<br>21:00–20:59 next day · Eligible kickoffs<p>Keep later results pending. Searches start only when you request them. The timer does not block submissions.</p></details>
+<article id="dash"></article><div id="report"></div>
 <details class="metrics"><summary>Performance breakdown</summary><div id="details"></div><small>Drawdown measures the largest drop from a prior day-end peak. Losing streaks follow day and match-list order. Passes and voids are excluded.</small></details>
 <article><div class="row"><h2>Competition setup</h2><span id="status">Checking API settings…</span></div>
+<div class="blind"><div class="row"><label id="trial">Practice length <select id="length" onchange="changeLength()"><option value="3">3 days</option><option value="5" selected>5 days</option></select></label><button id="resetRound" class="go" onclick="resetRound()">Reset &amp; start 30-day competition</button></div><small id="range"></small><br><small>Reset clears the active challenge and restores $60 each. Saved versions and Classic stay separate. Test searches still use API credits.</small></div>
 <label>Start date · Ulaanbaatar <input type=date id="start" style="width:auto;max-width:100%"></label>
-<details><summary>Rules & data sources</summary>Highest final virtual balance wins. Higher ROI breaks a balance tie. If both are equal, first place is shared. Players with no settled stake have no ROI. Each player starts with $300 and selects up to two $1 singles per day or passes. All three receive the same prices and notes. All leagues and listed markets are eligible. Use any analysis method. Lock your own picks first. All three entries, including passes, stay hidden in Pairform until everyone submits. Use separate AI chats and share only the common prompt. Complete entries before kickoff. No automatic football feed or kickoff checks. Enter regulation scores, excluding extra time and penalties. Void cancelled fixtures. Only completed days count. API calls send the slate and notes to the respective provider and may incur charges. Manual imports are self-reported. The other chat can show its reply. The blind view is for fair play, not secure storage. Private cloud records with a local backup.</details></article>
+<details><summary>Rules & data sources</summary>Highest final virtual balance wins. Higher ROI breaks a balance tie. If both are equal, first place is shared. Players with no settled stake have no ROI. Each player starts with $60 and selects up to two $1 singles per day or passes. Each model independently searches the web. Verify quoted odds after reveal. Identical match and market labels share the first price until corrected. All leagues and listed markets are eligible. Use any analysis method. Lock your own picks first. All three entries, including passes, stay hidden in Pairform until everyone submits and the 20:15 reveal time arrives. Use separate AI chats and share only the common prompt. Complete entries before kickoff. No automatic football feed or kickoff checks. Enter regulation scores, excluding extra time and penalties. Void cancelled fixtures. Only completed days count. Paid searches send only the round date and competition rules. Manual imports use your original list. Manual imports are self-reported. The other chat can show its reply. The blind view is for fair play, not secure storage. Private cloud records with a local backup.</details></article>
 <nav><button onclick="move(-1)">←</button><select id="day" aria-label="Competition day"></select><button onclick="move(1)">→</button></nav>
 <article id="round"></article>
 <article><div class="row"><h2>Daily profit & loss</h2><button onclick="csv()">Export CSV</button></div><div id="history"></div></article>
@@ -51,49 +54,138 @@ function extra(x,r){
  }
  x.peak=Math.max(x.peak,x.net);x.dd=Math.max(x.dd,x.peak-x.net)
 }
-function revealed(r){return r.p?.length===3&&r.p.every(Boolean)}
+function revealTime(){return Date.parse(date(day)+'T20:15:00+08:00')}
+function revealed(r){return r.p?.length===3&&r.p.every(Boolean)&&(!r.revealAt||Date.now()>=r.revealAt)}
+function tickReveal(){
+ clock()
+ if(!busy&&d?.revealAt&&Date.now()>=d.revealAt&&document.getElementById('waitingReveal'))render()
+}
+function missingPass(j){
+ if(busy||!d.revealAt||Date.now()<d.revealAt||d.p[j]||!confirm('Record a missed entry for '+names[j]+'? This cannot be undone.'))return
+ accept(j,{ids:[],model:'Missed',reason:'No submitted prediction.'})
+}
+function duration(){
+ if(db.mode==='official'||Object.keys(db.days).some(k=>+k>=5))return 30
+ return db.testDays===3&&!Object.keys(db.days).some(k=>+k>=3)?3:5
+}
+function phaseUI(){
+ const n=duration(),official=n===30
+ day=Math.min(day,n-1)
+ $('bar').max=n
+ $('phase').textContent=(official?'OFFICIAL':'TEST MODE')+' · '+n+' DAYS'
+ $('trial').hidden=official
+ $('length').value=String(n)
+ $('length').disabled=busy
+ $('resetRound').disabled=busy
+ $('resetRound').textContent=official?'Reset & restart competition':'Reset & start 30-day competition'
+ $('range').textContent=date(0)+' – '+date(n-1)+' · Ulaanbaatar'
+}
+function changeLength(){
+ const n=+$('length').value
+ if([...Object.keys(db.days),...Object.keys(db.expenses||{})].some(k=>+k>=n)){phaseUI();return msg('There are entries beyond Day 3. Keep the 5-day test to preserve them.')}
+ db.testDays=n;db.mode='test';save();render()
+}
+async function resetRound(){
+ if(busy||!ready||stale||writing||dirty||!navigator.onLine)return msg('Wait for Cloud saved. If a conflict appears, refresh before resetting.')
+ const today=new Date(Date.now()+28800000).toISOString().slice(0,10)
+ if(!confirm('Start a fresh 30-day virtual competition on '+today+' (Ulaanbaatar)? Current picks, scores, pending rounds and stats will leave the active leaderboard. All three balances return to $60. Current expense totals also reset. Export costs first. Previous cloud versions remain stored.'))return
+ const main=document.querySelector('main')
+ main.inert=true;busy=true;report('Starting a new competition…')
+ try{
+ const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rev:version,action:'fresh-official',start:today})})
+ if(!r.ok)throw Error()
+ const result=await r.json(),fresh=JSON.parse(result.payload)
+ if(result.rev!==version+1||fresh.mode!=='official'||Object.keys(fresh.days).length)throw Error()
+ version=result.rev;last=pending=result.payload;db=fresh;day=0;focusDay=costDay=null;view="trend"
+ keep(key,last);keep(key+'-version',String(version));keep(key+'-unsent','')
+ report('Cloud saved · v'+version);msg('Official Day 1 is ready. You can adjust the start date before locking picks.')
+ }catch{stale=true;report('Reset could not be confirmed. Reload to check the latest cloud version.');return}
+ finally{busy=false;main.inert=false}
+ render()
+}
+
+/*DASHBOARD*/
 function render(){
+phaseUI()
 $('start').value=db.start;$('start').disabled=Object.values(db.days).some(x=>x.p);
-$('day').innerHTML=Array.from({length:30},(_,i)=>'<option value="'+i+'">Day '+(i+1)+' · '+date(i)+(db.days[i]?.done?' ✓':'')+'</option>').join('');$('day').value=day;
+$('day').innerHTML=Array.from({length:duration()},(_,i)=>'<option value="'+i+'">Day '+(i+1)+' · '+date(i)+(db.days[i]?.done?' ✓':'')+'</option>').join('');$('day').value=day;
 let rounds=Object.keys(db.days).filter(i=>db.days[i].done),rows='',stats=names.map((name,j)=>({name,j,net:0,n:0,w:0,peak:0,dd:0,loss:0,long:0,sum:0}));
 for(let i of rounds){rows+='<tr><td>Day '+(+i+1)+'</td>';stats.forEach((x,j)=>{let a=tally(db.days[i],j);for(let k of ['net','w','n'])x[k]+=a[k];extra(x,db.days[i]);rows+='<td>'+money(a.net)+'</td>'});rows+='</tr>'}
 $('history').innerHTML=rows?'<table><tr><th>Round</th><th>You</th><th>ChatGPT</th><th>Claude</th></tr>'+rows+'</table>':'<small>Your first comparison appears when all three entries and scores are saved.</small>';
 $('details').innerHTML='<table><tr><th>Metric</th>'+names.map(n=>'<th>'+n+'</th>').join('')+'</tr>'+[['Accuracy',x=>x.n?(100*x.w/x.n).toFixed(1)+'%':'—'],['Avg. odds',x=>x.n?(x.sum/x.n).toFixed(2):'—'],['Max drawdown',x=>money(x.dd)],['Longest loss streak',x=>x.long],['Settled picks',x=>x.n]].map(([label,f])=>'<tr><td>'+label+'</td>'+stats.map(x=>'<td>'+f(x)+'</td>').join('')+'</tr>').join('')+'</table>';
 stats.sort(compare);let winners=stats.filter(x=>compare(x,stats[0])===0).map(x=>x.name);
-$('bar').value=rounds.length;$('headline').textContent=rounds.length+' / 30 completed · '+(!stats.some(x=>x.n)?'No settled picks':(rounds.length===30?'Final • ':'')+(winners.length===3?'Three-way tie':winners.join(' & ')+(rounds.length===30?' won':' leading')));
-$('standings').innerHTML=stats.map(x=>'<article style="--ink:'+colors[x.j]+'"><strong style="font-size:inherit;letter-spacing:0">'+x.name+'</strong><b>'+money(30000+x.net)+'</b><small>'+money(x.net)+' net</small><br><small>'+x.w+' / '+x.n+' wins</small><br><small>ROI '+(x.n?(x.net/x.n).toFixed(1)+'%':'—')+'</small></article>').join('');
+$('bar').value=rounds.length;$('headline').textContent=rounds.length+' / '+duration()+' completed · '+(!stats.some(x=>x.n)?'No settled picks':(rounds.length===duration()?'Final • ':'')+(winners.length===3?'Three-way tie':winners.join(' & ')+(rounds.length===duration()?' won':' leading')));
+$('standings').innerHTML=stats.map(x=>'<article style="--ink:'+colors[x.j]+'"><strong style="font-size:inherit;letter-spacing:0">'+x.name+'</strong><b>'+money(6000+x.net)+'</b><small>'+money(x.net)+' net</small><br><small>'+x.w+' / '+x.n+' wins</small><br><small>ROI '+(x.n?(x.net/x.n).toFixed(1)+'%':'—')+'</small></article>').join('');
+dashboard()
+$('report').innerHTML=rounds.length===duration()?'<article><h2>Final report</h2><small>'+date(0)+' – '+date(duration()-1)+'</small>'+awards(compute().players,true)+breakdown(compute().players).replace('onchange="group=this.value;dashboard()"','disabled')+'<p><button onclick="window.print()">Print / save PDF</button></p></article>':''
 d=db.days[day]||{board:[],notes:''};
 let el=$('round');
-if(!d.p){el.innerHTML='<h2>1 · Shared match list</h2><small>Add one row per market. Repeat the exact fixture name for other markets. Odds 1.20–1.80.</small><div id="entries"></div><button onclick="add()">＋ Market</button><label style="display:block;margin-top:15px">Shared form, injuries & statistics<textarea id="notes" maxlength=3500 placeholder="Add verified context for both models.">'+esc(d.notes)+'</textarea></label><div class="row"><button class="go" onclick="prepare()">Choose my picks →</button><button onclick="skip()">Skip all three</button></div><div id="choices"></div>';d.board.forEach(add);if(!d.board.length)add();return}
-el.innerHTML='<h2>2 · Locked match list</h2>'+d.board.map((x,i)=>'<div class="pick">'+(i+1)+'. '+esc(x.join(' · '))+'</div>').join('')+'<small>'+esc(d.notes)+'</small>';
+if(!d.p){el.innerHTML='<h2>1 · Your manual picks</h2><small>Enter only your own options, home vs away. Odds 1.20–1.80. ChatGPT and Claude search separately after you lock.</small><div id="entries"></div><button onclick="add()">＋ Market</button><label style="display:block;margin-top:15px">Notes for manual imports only<textarea id="notes" maxlength=3500 placeholder="Optional notes">'+esc(d.notes)+'</textarea></label><div class="row"><button class="go" onclick="prepare()">Choose my picks →</button><button onclick="myPass()">Pass for me</button><button onclick="skip()">Skip all three</button></div><div id="choices"></div>';d.board.forEach(add);if(!d.board.length)add();return}
 let visible=revealed(d),submitted=d.p.filter(Boolean).length;
-el.innerHTML+='<div class="blind"><h2>'+(visible?'All entries revealed':submitted+' of 3 entries locked')+'</h2>'+(visible?'Compare the three strategies below.':'Picks and passes remain hidden until all three entries are locked.')+'<progress max="3" value="'+submitted+'"></progress></div>';
-if(!visible)el.innerHTML+='<details><summary>Copy the same prompt for manual AI entries</summary><textarea readonly onclick="this.select()">'+esc(brief(d.board,d.notes))+'</textarea></details>';
+el.innerHTML='<h2>2 · Independent web search</h2><small>'+date(day)+' 21:00 to '+date(day+1)+' 20:59 · Ulaanbaatar<br>Each model chooses its own fixtures and markets or passes. Verify the source, kickoff and price before scoring.</small>';
+if(!visible&&submitted<3)el.innerHTML+='<p><button class="go" onclick="run(0)" '+(busy?'disabled':'')+'>'+(busy?'Searching…':'Search with remaining AIs')+'</button></p><small>Uses paid API credits. Keep this page open. Your list and the other model’s picks stay out of each request.</small>';
+el.innerHTML+='<div class="blind"><h2>'+(visible?'All entries revealed':submitted+' of 3 entries locked')+'</h2>'+(visible?'Compare the three strategies below.':(d.revealAt&&Date.now()<d.revealAt?'<span id="waitingReveal">Blind until 20:15 Ulaanbaatar · '+date(day)+'. All three entries must be locked.</span>':'Waiting for the remaining entries. You can mark a missing AI entry as a pass after 20:15.'))+'<progress max="3" value="'+submitted+'"></progress></div>';
+if(!visible&&submitted<3&&d.board.slice(0,d.originalSize??d.board.length).length)el.innerHTML+='<details><summary>Optional fallback · copy original list for manual imports</summary><textarea readonly onclick="this.select()">'+esc(brief(d.board.slice(0,d.originalSize??d.board.length),d.notes))+'</textarea></details>';
 names.forEach((n,j)=>{
 let p=d.p[j],body='';
 if(visible){
- body='<small>'+esc(p.model)+'</small>'+(p.ids.length?p.ids.map(id=>{let [t,m,o]=option(d,id),score=d.s[d.teams.indexOf(t)];return '<div class="choice">'+esc(t)+' · '+esc(m)+' @ '+o.toFixed(2)+(d.prices?.[id]?' · 1xBet':'')+(score?' · '+(score==='void'?'Void':grade(m,score)?'Won':'Lost'):'')+'</div>'}).join(''):'<div class="choice">Pass</div>')+'<div>'+esc(p.reason)+'</div>';
+ body='<small>'+esc(p.model)+'</small>'+(p.ids.length?p.ids.map(id=>{let [t,m,o]=option(d,id),score=d.s[d.teams.indexOf(t)];return '<div class="choice">'+esc(t)+' · '+esc(m)+' @ '+o.toFixed(2)+(confidence(p,id)!==null?' · '+confidence(p,id)+'%':'')+(d.prices?.[id]?' · 1xBet':'')+(score?' · '+(score==='void'?'Void':grade(m,score)?'Won':'Lost'):'')+'</div>'}).join(''):'<div class="choice">Pass</div>')+'<div>'+esc(p.reason)+'</div>'+evidence(p);
 }else if(!p){
- body='<button class="go" id="run'+j+'" onclick="run('+j+')" '+(!api[j-1]||busy?'disabled':'')+'>Request forecast</button> <small>'+(!api[j-1]?'API key required':'Uses paid API')+'</small><details><summary>Import '+n+' response</summary><input type="password" autocomplete="off" id="imp'+j+'" placeholder="Paste JSON · hidden"><button onclick="manual('+j+')">Lock imported entry</button></details>'
+ body='<button class="go" id="run'+j+'" onclick="run('+j+')" '+(!api[j-1]||busy?'disabled':'')+'>Search fixtures & markets</button> <small>'+(!api[j-1]?'API key required':'Uses paid API')+'</small><details><summary>Import '+n+' response</summary><input type="password" autocomplete="off" id="imp'+j+'" placeholder="Paste JSON · hidden"><button onclick="manual('+j+')">Lock imported entry</button></details>'
 }
+if(!p&&!busy&&d.revealAt&&Date.now()>=d.revealAt)body+='<button onclick="missingPass('+j+')">Mark missed entry</button>';
 el.innerHTML+='<div class="box"><div class="row"><h2>'+n+'</h2>'+(!visible?'<span class="sealed">'+(p?'Locked':'Awaiting entry')+'</span>':'')+'</div>'+body+'</div>'
 });
-if(d.p.every(Boolean)){if(!d.teams.length){if(!d.done){d.done=true;save();render()}return}
+if(visible){if(!d.teams.length){if(!d.done){d.done=true;save();render()}return}
 el.innerHTML+='<details class="metrics"><summary>Correct 1xBet odds</summary><small>Use the pre-match price for the exact market. The original list stays locked. Each correction applies to everyone who picked that option, even after settlement. Clear a field to restore its original odds. The 1.20–1.80 rule applies at selection time only.</small>'+picked(d).map(id=>{let [t,m,o]=d.board[id-1];return '<label class="row box"><span>'+esc(t)+' · '+esc(m)+'<br>Original '+o.toFixed(2)+' · '+d.p.map((p,j)=>p.ids.includes(id)?names[j]:'').filter(Boolean).join(', ')+'</span><input style="width:105px" inputmode="decimal" id="price'+id+'" placeholder="'+o.toFixed(2)+'" value="'+(d.prices?.[id]?.toFixed(2)??'')+'"></label>'}).join('')+'<button class="go" onclick="savePrices()">Save odds</button></details>';
 el.innerHTML+='<h2>3 · Regulation scores</h2><small>Home first. Check Void only for cancelled games.</small>'+d.teams.map((t,i)=>'<div class="row box"><span>'+esc(t)+'</span><div><input class=num type=number min=0 max=99 aria-label="Home goals" id="a'+i+'" value="'+(Array.isArray(d.s[i])?d.s[i][0]:'')+'"> – <input class=num type=number min=0 max=99 aria-label="Away goals" id="b'+i+'" value="'+(Array.isArray(d.s[i])?d.s[i][1]:'')+'"> <label><input type=checkbox id="v'+i+'" '+(d.s[i]==='void'?'checked':'')+'>Void</label></div></div>').join('')+'<button class="go" onclick="settle()">'+(d.done?'Correct results':'Settle day')+'</button>'}}
 function add([n='',m='Home win',o='']=['','Home win','']){if($('entries').children.length>=30)return;let e=document.createElement('div');e.className='entry';e.innerHTML='<input maxlength=90 placeholder="Home vs Away" value="'+esc(n)+'"><select aria-label="Market">'+markets.map(t=>'<option '+(m===t?'selected':'')+'>'+t+'</option>').join('')+'</select><input type=number step=.01 placeholder="Odds" value="'+esc(o)+'"><button aria-label="Remove" onclick="this.parentNode.remove();draft()">×</button>';$('entries').append(e);e.oninput=draft}
 function draft(){if(d.p)return;$('choices').innerHTML='';d.board=Array.from(document.querySelectorAll('.entry'),e=>[e.children[0].value.trim(),e.children[1].value,+e.children[2].value]);d.notes=$('notes').value;db.days[day]=d;save()}
-function prepare(){draft();if(!d.board.length||d.board.some(([n,m,o])=>!n||o<1.2||o>1.8||Math.abs(o*100-Math.round(o*100))>1e-6))return msg('Enter a match and odds from 1.20 to 1.80 with up to two decimal places.');msg('');$('choices').innerHTML='<h2>Choose up to two, one per fixture</h2>'+d.board.map((x,i)=>'<label class="pick"><input type=checkbox value="'+(i+1)+'">'+esc(x.join(' · '))+'</label>').join('')+'<button class="go" onclick="lock()">Lock selections or pass</button>'}
-function lock(){let ids=Array.from(document.querySelectorAll('#choices input:checked'),e=>+e.value);if(!valid(ids,d.board))return msg('Choose up to two different fixtures.');if(!confirm((ids.length?'Lock your picks':'Pass')+' and freeze this match list?'))return;d.p=[{ids,model:'Manual',reason:''},null,null];d.s=[];save();msg('');render()}
+function prepare(){draft();if(!d.board.length||d.board.some(([n,m,o])=>!n||o<1.2||o>1.8||Math.abs(o*100-Math.round(o*100))>1e-6))return msg('Enter a match and odds from 1.20 to 1.80 with up to two decimal places.');msg('');$('choices').innerHTML='<h2>Choose up to two, one per fixture</h2>'+d.board.map((x,i)=>'<label class="pick"><input type=checkbox value="'+(i+1)+'">'+esc(x.join(' · '))+'</label><label>Win probability % (optional)<input style="width:95px" type=number min=0 max=100 id="prob'+i+'"></label>').join('')+'<button class="go" onclick="lock()">Lock selections or pass</button>'}
+function lock(){let ids=Array.from(document.querySelectorAll('#choices input:checked'),e=>+e.value);if(!valid(ids,d.board))return msg('Choose up to two different fixtures.');let confidence=ids.map(id=>{let e=$('prob'+(id-1));return e.validity.badInput?NaN:e.value===''?null:e.valueAsNumber});if(confidence.some(x=>x!==null&&(!Number.isFinite(x)||x<0||x>100)))return msg('Confidence must be from 0 to 100.');if(!confirm((ids.length?'Lock your picks':'Pass')+' and freeze this match list?'))return;d.revealAt=revealTime();d.p=[{ids,confidence,model:'Manual',reason:''},null,null];d.s=[];save();msg('');render()}
 function skip(){if(!confirm('Record three passes for this day?'))return;db.days[day]={board:[],notes:'',p:names.map(()=>({ids:[],model:'Skipped',reason:''})),teams:[],s:[],done:true};save();render()}
 function accept(j,v){if(d.p[j]||!valid(v.ids,d.board))throw Error();d.p[j]=v;d.teams=[...new Set(d.p.flatMap(x=>x?x.ids.map(i=>d.board[i-1][0]):[]))];save();msg('');render()}
-function manual(j){if(busy)return;try{let v=JSON.parse($('imp'+j).value);if(!valid(v.ids,d.board))throw Error();if(confirm('Lock the validated entry for '+names[j]+'? It cannot be edited.'))accept(j,{ids:v.ids,reason:String(v.reason||'').slice(0,600),model:'Manual import'})}catch{msg('Check the JSON and option numbers.')}}
-async function run(j){if(busy||!confirm('Send this match list and notes to '+names[j]+' using paid API credits?'))return;busy=true;render();msg('Waiting for '+names[j]+'…');try{let v=await(await fetch('/forecast',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({i:j-1,board:d.board,notes:d.notes})})).json();if(v.error)msg(v.error);else accept(j,v)}catch{msg('Request failed. Try again or import manually.')}finally{busy=false;render()}}
+function manual(j){if(busy)return;try{let v=JSON.parse($('imp'+j).value);if(!valid(v.ids,d.board.slice(0,d.originalSize??d.board.length)))throw Error();if(confirm('Lock the validated entry for '+names[j]+'? It cannot be edited.'))accept(j,{ids:v.ids,confidence:Array.isArray(v.confidence)?v.confidence.slice(0,2):[],reason:String(v.reason||'').slice(0,600),model:'Manual import'})}catch{msg('Check the JSON and option numbers.')}}
+function myPass(){if(busy||!confirm('Pass for yourself and let the two AIs compete?'))return;d.board=[];d.notes='';d.revealAt=revealTime();d.p=[{ids:[],model:'Manual',reason:''},null,null];d.s=[];db.days[day]=d;save();render()}
+function evidence(p){return (p.picks||[]).map(x=>'<div class="choice"><strong style="font-size:14px;letter-spacing:0">'+esc(x.match)+'</strong><br><small>'+esc(x.league)+' · '+esc(new Date(x.kickoff).toLocaleString('en-GB',{timeZone:'Asia/Ulaanbaatar',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))+' UB</small><p>'+esc(x.why)+'</p><small>'+esc(x.book)+' · '+esc(x.odds)+' · '+(/^https:\/\//.test(x.source)?'<a target="_blank" rel="noopener noreferrer" href="'+esc(x.source)+'">Review source ↗</a>':'')+'</small></div>').join('')}
+function register(j,v){
+ if(d.p[j]||!Array.isArray(v.picks))throw Error()
+ const expanded=d.board.slice(),norm=t=>t.trim().toLowerCase().replace(/\s+/g,' ')
+ const ids=v.picks.map(x=>{
+ let same=expanded.find(y=>norm(y[0])===norm(x.match))
+ const name=same?same[0]:x.match
+ let k=expanded.findIndex(y=>y[0]===name&&y[1]===x.market)
+ if(k<0)k=expanded.push([name,x.market,x.odds])-1
+ return k+1
+ })
+ if(!valid(ids,expanded))throw Error()
+ d.originalSize??=d.board.length;d.board=expanded;accept(j,{...v,ids})
+}
+async function run(j){
+ if(busy||!ready||stale||!navigator.onLine)return msg('Wait for the cloud connection, then reload if necessary.')
+ let jobs=(j?[j]:[1,2]).filter(k=>!d.p[k]&&api[k-1])
+ if(!jobs.length||!confirm('Run paid web searches for '+jobs.map(k=>names[k]).join(' and ')+'? Each uses search and model credits. No personal picks are sent.'))return
+ busy=true;render()
+ let errors=[]
+ try{
+ for(const k of jobs){
+ msg('Searching football fixtures and markets with '+names[k]+'… Keep this tab open.')
+ try{
+ const response=await fetch('/forecast',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({i:k-1,roundDate:date(day)})})
+ if(!response.ok)throw Error()
+ const result=await response.json()
+ if(result.usage){db.expenses??={};let log=db.expenses[day]??={};log.calls??=[];log.calls.push(result.usage);delete result.usage;save()}
+ if(result.error)errors.push(names[k]+' · '+result.error);else register(k,result)
+ }catch{errors.push(names[k]+' · Search failed. Check deployment and API access.')}
+ }
+ }finally{busy=false;render();msg(errors.join(' ')||'Search complete. Check the cloud save indicator.')}
+}
 function settle(){let s=d.teams.map((_,i)=>$('v'+i).checked?'void':[$('a'+i).valueAsNumber,$('b'+i).valueAsNumber]);if(s.some(x=>x!=='void'&&x.some(n=>!Number.isInteger(n)||n<0||n>99)))return msg('Complete all scores or mark void.');d.s=s;d.done=true;save();render();msg('Scores saved and all balances recalculated.')}
-function move(n){if(!busy)day=Math.max(0,Math.min(29,day+n));msg('');render()}
+function move(n){if(busy){$('day').value=day;return}day=Math.max(0,Math.min(duration()-1,day+n));msg('');render()}
 $('day').onchange=()=>move(+$('day').value-day);$('start').onchange=()=>{if($('start').value)db.start=$('start').value;save();render()};
 $('round').addEventListener('input',e=>{if(e.target.id==='notes')draft()})
-function csv(){let rows=[['Date','Player','Source','Selections','Reason','Original fixtures','Applied selections','Scores','Net USD']];for(let [i,r] of Object.entries(db.days))if(revealed(r))r.p.forEach((p,j)=>rows.push([date(+i),names[j],p?.model||'Pending',p?.ids.join(' / '),p?.reason,JSON.stringify(r.board),JSON.stringify(p.ids.map(id=>option(r,id))),JSON.stringify([r.teams,r.s]),r.done?tally(r,j).net/100:'']));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(x=>'"'+(typeof x==='string'&&/^\s*[=+@-]/.test(x)?"'":'')+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download='Challenge.csv';a.click()}
+function csv(){let rows=[['Date','Player','Source','Selections','Confidence (%)','Reason','Original fixtures','Applied selections','Scores','Net USD']];for(let [i,r] of Object.entries(db.days))if(revealed(r))r.p.forEach((p,j)=>rows.push([date(+i),names[j],p?.model||'Pending',p?.ids.join(' / '),p.ids.map(id=>confidence(p,id)??'').join(' / '),p?.reason,JSON.stringify(r.board),JSON.stringify(p.ids.map(id=>option(r,id))),JSON.stringify([r.teams,r.s]),r.done?tally(r,j).net/100:'']));let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(x=>'"'+(typeof x==='string'&&/^\s*[=+@-]/.test(x)?"'":'')+String(x??'').replaceAll('"','""')+'"').join(',')).join('\n')],{type:'text/csv'}));a.download=(duration()===30?'Official-':'Test-')+db.start+'.csv';a.click()}
+setInterval(tickReveal,1000)
 /*SYNC*/
 loadCloud(render);fetch('/status').then(r=>r.json()).then(v=>{api=v;$('status').textContent=v.map((x,i)=>names[i+1]+(x?' key configured':' · manual import')).join(' / ');for(let j of [1,2]){let btn=$('run'+j);if(btn&&api[j-1]){btn.disabled=busy;btn.nextElementSibling.textContent='Uses paid API'}}}).catch(()=>$('status').textContent='Manual imports only')
 </script></html>
