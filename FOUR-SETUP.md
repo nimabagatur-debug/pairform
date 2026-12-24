@@ -1,0 +1,11 @@
+# Pairform 8.3.1 • Claude Four
+Update for the existing V8.2 Vercel repository, including installations with the ChatGPT search patch. Keep discover.js and all other existing files. Back up your repository first.
+1. Run four.sql once in Supabase SQL Editor on the existing project. This creates a separate table. No existing competition is reset.
+2. In Vercel Production set CRON_SECRET to a new random 32-character secret. Keep ANTHROPIC_API_KEY, PAIRFORM_PASSWORD, SUPABASE_URL and SUPABASE_SECRET_KEY. Keep these private.
+3. Extract and merge all files at repository root. api/four.js goes inside api alongside the existing functions. Commit and wait for production deployment. Check Vercel Cron Jobs for /api/four at 0 12 * * * UTC.
+4. Open /api/four from the home page. Enable daily search to start the 30-day calendar. After 21:00 the season starts tomorrow. If today's scheduled run has already passed, Search now before 21:00. It can also start a manual season. Enable daily search separately to automate remaining days. Pausing does not extend the season.
+5. One scheduled attempt per day around 20:00 Ulaanbaatar. Claude web search must be enabled and funded. Up to eight searches per attempt. A manual retry can incur additional charges. No automatic retries. If fewer than four valid picks return, the day remains empty. Verify sources and prices yourself. Source URL matching cannot guarantee accurate odds. Usage is estimated from returned tokens and searches. Check Anthropic billing for actual charges.
+6. Kickoffs from 21:00 through 20:59 the next day. Edit only prices before kickoff. Enter final scores manually after regulation including stoppage. Use V for void. Save to recalculate. A void leg becomes odds 1, all void returns stake. Loss settles immediately. ROI excludes pending and all-void tickets. Each ticket rounds net to cents. Highest settled balance after all results wins. Equal balances tie.
+7. No sportsbook connection. Virtual tickets only. No OpenAI key needed for Claude Four. Local checks after merge: npm test then node four-test.mjs.
+
+Claude Four accepts decimal prices greater than 1 with no upper cap. If upgrading from 8.3 replace only four-search.js, four-page.js, api/four.js and four-test.mjs. No database changes. Locked selections remain unchanged.

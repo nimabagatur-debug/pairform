@@ -1,5 +1,5 @@
 import core from './worker/index.js'
-function db(e,diagnostic){
+export function db(e,diagnostic){
  const fail=code=>{diagnostic.code=code;throw Error('Storage unavailable')}
  const clean=v=>(v||'').trim().replace(/^"(.*)"$/,'$1').replace(/^'(.*)'$/,'$1').trim()
  e={...e,SUPABASE_URL:clean(e.SUPABASE_URL),SUPABASE_SECRET_KEY:clean(e.SUPABASE_SECRET_KEY)}
@@ -16,7 +16,7 @@ function db(e,diagnostic){
  if(e.SUPABASE_SECRET_KEY.startsWith('sb_publishable_'))fail('PUBLISHABLE_KEY_INSTEAD_OF_SECRET')
  if(e.SUPABASE_SECRET_KEY.startsWith('eyJ'))headers.Authorization='Bearer '+e.SUPABASE_SECRET_KEY
  diagnostic.code='SUPABASE_UNREACHABLE'
- const url=base.origin+'/rest/v1/pairform_snapshots'
+ const url=base.origin+'/rest/v1/'+(scope==='four'?'pairform_four':'pairform_snapshots')
  let response=await fetch(url+(write?'':'?scope=eq.'+scope+'&select=rev,payload,saved&order=rev.desc&limit=1'),{method:write?'POST':'GET',headers,redirect:'error',cache:'no-store',body:write?JSON.stringify({scope,rev,payload,saved}):undefined})
  if(write&&response.status===409)return {meta:{changes:0}}
  if(!response.ok){
